@@ -1,0 +1,12 @@
+formats: [first_price, second_price]
+seeds: [42]
+rounds: 100
+uniform: {low: 0, high: 1}
+reserve: 0
+tie_rule: random
+feedback: winner_and_price
+announce_horizon: true
+bidders:
+  - {id: alice, strategy: equilibrium}
+  - {id: bob, strategy: equilibrium}
+  - {id: carol, strategy: equilibrium}

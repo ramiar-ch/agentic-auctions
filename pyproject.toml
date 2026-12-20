@@ -1,0 +1,43 @@
+[project]
+name = "agentic-auctions"
+version = "0.1.0"
+description = "An offline, replayable sealed-bid auction exchange"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "pyyaml>=6.0.2,<7",
+    "scipy>=1.14,<2",
+]
+
+[project.scripts]
+auction = "agentic_auctions.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.120",
+    "mypy>=1.14",
+    "pytest>=8.3",
+    "ruff>=0.11",
+    "types-pyyaml>=6.0",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = "scipy.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
